@@ -136,3 +136,7 @@ sampling evidence. Please cite the MultiNest papers as well:
   [arXiv:1306.2144](https://arxiv.org/abs/1306.2144)
 
 rinse is a separate package, not the original MultiNest software.
+
+## Licence
+
+rinse is released under the [MIT License](LICENSE).

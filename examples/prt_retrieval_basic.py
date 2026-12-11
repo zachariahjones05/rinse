@@ -1,3 +1,6 @@
+# Adapted from the petitRADTRANS basic retrieval tutorial (including prt_data/hst_example_clear_spec.txt),
+# Copyright (c) 2019-2024 Paul Mollière, MIT License.
+
 import marimo
 
 __generated_with = "0.23.10"

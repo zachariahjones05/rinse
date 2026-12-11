@@ -1,11 +1,13 @@
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
 name = "rinse-ns"  # `rinse` is taken on PyPI; the import name is still rinse
 description = "Rapid Importance Nested Sampler for Exploration: Bayesian evidences and posteriors with numba"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Zachariah Jones" }]
 keywords = ["nested sampling", "importance nested sampling", "bayesian inference", "evidence", "numba"]

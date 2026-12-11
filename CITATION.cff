@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: Zachariah
     family-names: Jones
+license: MIT
 repository-code: "https://github.com/zachariahjones05/rinse"
 keywords:
   - nested sampling

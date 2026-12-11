@@ -1,3 +1,7 @@
+# Model, data and priors adapted from the dynesty "Exponential Wave" example,
+# Copyright (c) 2017 - Present Josh Speagle and contributors, (c) 2014 - 2017 Kyle Barbary and contributors,
+# MIT License.
+
 import marimo
 
 __generated_with = "0.23.10"
