@@ -1,0 +1,25 @@
+name: Bug report
+description: Something is broken or gives the wrong answer
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal example
+      description: The shortest code that shows the problem, including the likelihood and prior.
+      render: python
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `python -c "import rinse, numpy, scipy, sys; print(rinse.__version__, numpy.__version__, scipy.__version__, sys.version)"`
+      render: text
+    validations:
+      required: true

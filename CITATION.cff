@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use rinse in your research, please cite it as below."
+title: "rinse: Rapid Importance Nested Sampler for Exploration"
+type: software
+authors:
+  - given-names: Zachariah
+    family-names: Jones
+repository-code: "https://github.com/zachariahjones05/rinse"
+keywords:
+  - nested sampling
+  - bayesian inference
+  - importance sampling
+references:
+  - type: article
+    notes: "MultiNest; please cite alongside rinse"
+    title: "Multimodal nested sampling: an efficient and robust alternative to Markov Chain Monte Carlo methods for astronomical data analyses"
+    authors:
+      - {given-names: "F.", family-names: Feroz}
+      - {given-names: "M. P.", family-names: Hobson}
+    journal: "Monthly Notices of the Royal Astronomical Society"
+    volume: 384
+    issue: 2
+    start: 449
+    end: 463
+    year: 2008
+    doi: 10.1111/j.1365-2966.2007.12353.x
+  - type: article
+    notes: "MultiNest; please cite alongside rinse"
+    title: "MultiNest: an efficient and robust Bayesian inference tool for cosmology and particle physics"
+    authors:
+      - {given-names: "F.", family-names: Feroz}
+      - {given-names: "M. P.", family-names: Hobson}
+      - {given-names: "M.", family-names: Bridges}
+    journal: "Monthly Notices of the Royal Astronomical Society"
+    volume: 398
+    issue: 4
+    start: 1601
+    end: 1614
+    year: 2009
+    doi: 10.1111/j.1365-2966.2009.14548.x
+  - type: article
+    notes: "MultiNest; please cite alongside rinse"
+    title: "Importance Nested Sampling and the MultiNest Algorithm"
+    authors:
+      - {given-names: "F.", family-names: Feroz}
+      - {given-names: "M. P.", family-names: Hobson}
+      - {given-names: "E.", family-names: Cameron}
+      - {given-names: "A. N.", family-names: Pettitt}
+    journal: "The Open Journal of Astrophysics"
+    volume: 2
+    year: 2019
+    doi: 10.21105/astro.1306.2144

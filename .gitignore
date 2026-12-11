@@ -1,0 +1,38 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+src/rinse/_version.py
+
+# Environments
+.venv/
+venv/
+env/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Docs
+docs/_build/
+docs/api/generated/
+docs/jupyter_execute/
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+__marimo__/
+.vscode/
+.idea/
+.DS_Store
+
+# Local research scratch, not part of the package
+/experiments/
