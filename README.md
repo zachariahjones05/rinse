@@ -137,6 +137,10 @@ sampling evidence. Please cite the MultiNest papers as well:
 
 rinse is a separate package, not the original MultiNest software.
 
+## AI Disclosure
+
+The development of this package was assisted by LLMs including the use of Anthropic's Claude Opus. This ranges from searching literature for solutions to problems and assisting in code optimisation and development. All code has been reviewed and approved by myself throughout development.
+
 ## Licence
 
 rinse is released under the [MIT License](LICENSE).
