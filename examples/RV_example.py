@@ -138,8 +138,9 @@ def _(mo):
 
     The likelihood is Gaussian, with the jitter fitted:
 
-    $$\ln L = -\frac{1}{2}\sum_i\left[\frac{(v_i - m_i)^2}{\sigma_i^2 + s^2}
-    + \ln 2\pi(\sigma_i^2 + s^2)\right].$$
+    $$
+    \ln L = -\frac{1}{2}\sum_i\left[\frac{(v_i - m_i)^2}{\sigma_i^2 + s^2} + \ln 2\pi(\sigma_i^2 + s^2)\right]
+    $$
 
     The no-planet model keeps only $\gamma$ and $s$, with the same priors.
     """)
@@ -269,7 +270,7 @@ def _(mo):
 
 @app.cell
 def _(args, loglike, loglike0, prior_transform, prior_transform0, rinse):
-    N_LIVE = 500
+    N_LIVE = 200
     F = 0.1
 
     sampler = rinse.make_sampler(loglike, prior_transform, ndim=7, periodic=[2])
@@ -314,7 +315,7 @@ def _(F, N_LIVE, args, mo, np, rinse, sampler, sampler0, time):
 def _(PARAM_NAMES, const, mo, np, res, rinse):
     M_STAR = 0.95  # stellar mass [M_sun], assumed for m sin i; change to taste
 
-    post_samples, _ = rinse.resample_equal(res, rng=np.random.default_rng(1))
+    post_samples, _ = rinse.resample_equal(res, rng=np.random.default_rng(1), size=10_000)
 
     _s = rinse.summary(res, names=PARAM_NAMES)
     _labels = {"P": "$P$ [d]", "K": "$K$ [m/s]", "lambda0": r"$\lambda_0$ [deg]",

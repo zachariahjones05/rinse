@@ -277,8 +277,8 @@ def _():
 
 @app.cell
 def _(loglike, prior_transform):
-    N_LIVE = 40  # MultiNest: n_live_points=40
-    F = 0.8  # MultiNest: sampling_efficiency=0.8
+    N_LIVE = 100  # MultiNest: n_live_points=40
+    F = 0.3  # MultiNest: sampling_efficiency=0.8
     TOL = float(np.expm1(0.5))  # MultiNest: log_z_convergence=0.5
     SEED = 12345
     sampler = rinse.make_sampler(loglike, prior_transform, ndim=8)

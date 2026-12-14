@@ -12,6 +12,7 @@ with app.setup:
     import numpy as np
     import batman
     import corner
+    from tqdm import tqdm
 
     import rinse
 
@@ -49,7 +50,7 @@ def _():
 def _():
     # Injected planet, in the fitted parameters (see the prior table below).
     PARAM_NAMES = ["t0", "rp", "a", "b", "q1", "q2", "log_sigma"]
-    TRUTH = np.array([0.0, 0.025, 9.0, 0.4, 0.36, 0.3, np.log10(8e-4)])
+    TRUTH = np.array([0.0, 0.075, 9.0, 0.4, 0.36, 0.3, np.log10(8e-4)])
     PERIOD = 3.5  # days, fixed
 
     # 2-minute cadence, 0.3 days centred on the transit.
@@ -199,7 +200,7 @@ def _():
 
 @app.cell
 def _(loglike, prior_transform):
-    N_LIVE = 1000
+    N_LIVE = 400
     SEED = 1
     EXTRA_SEEDS = (2, 3, 4)
 
@@ -215,7 +216,7 @@ def _(EXTRA_SEEDS, N_LIVE, SEED, sampler):
     wall = time.perf_counter() - _t0
 
     repeats = []
-    for _s in EXTRA_SEEDS:
+    for _s in tqdm(EXTRA_SEEDS):
         _t0 = time.perf_counter()
         _r = sampler(np.empty(0), n_live=N_LIVE, seed=_s, f=0.1)
         repeats.append(dict(seed=_s, log_Z=_r.log_Z, err=_r.log_Z_err_strat, log_Z_ns=_r.log_Z_ns,

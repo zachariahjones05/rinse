@@ -98,7 +98,7 @@ def _(x, y, ypred):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     mo.md(r"""
     ## The model in numba
@@ -156,13 +156,13 @@ def _(sampler, x, y):
 def _(sampler, x, y):
     _t0 = time.perf_counter()
 
-    res = sampler((x, y), n_live=300, f=0.1,store_theta=True, max_draws=2_000_000, tol=float(np.expm1(0.1)))
+    res = sampler((x, y), n_live=500, f=0.1,store_theta=True, max_draws=2_000_000, tol=float(np.expm1(0.1)))
     wall = time.perf_counter() - _t0
     ess_val, w_max = rinse.ess(res)
     return ess_val, res, w_max, wall
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ess_val, res, w_max, wall):
     mo.md(f"""
     **Status:** {rinse.status_text(res)}
@@ -274,6 +274,8 @@ def _(canon, x, y, ypred):
 def _():
     mo.md(r"""
     ## Multiple Runs Compared
+
+    Run-time for all the tests is approximately two minutes.
     """)
     return
 
@@ -281,7 +283,7 @@ def _():
 @app.cell
 def _(sampler, x, y):
     MULTI_NREPEAT = 5
-    MULTI_NLIVE = [100, 200, 300, 500,1000,2000]
+    MULTI_NLIVE = [100, 200, 300, 500, 1000, 2000]
     MULTI_NLIVE_REPEAT = [n for n in MULTI_NLIVE for _ in range(MULTI_NREPEAT)]
     MULTI_EVIDENCE = []
     MULTI_EVIDENCE_ERROR = []
@@ -296,8 +298,10 @@ def _(sampler, x, y):
 def _(MULTI_EVIDENCE, MULTI_EVIDENCE_ERROR, MULTI_NLIVE_REPEAT):
     plt.errorbar(MULTI_NLIVE_REPEAT+np.random.uniform(-10,10, len(MULTI_NLIVE_REPEAT)), MULTI_EVIDENCE, yerr=MULTI_EVIDENCE_ERROR, fmt="o")
     plt.xscale("log")
-    # _MEAN=np.mean(MULTI_EVIDENCE)
-    # plt.ylim(_MEAN+0.01*_MEAN, _MEAN-0.01*_MEAN)
+
+    _MED=np.median(MULTI_EVIDENCE)
+    plt.axhline(_MED)
+    plt.ylim(_MED+0.01*_MED, _MED-0.01*_MED)
     plt.show()
     return
 
